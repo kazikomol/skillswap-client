@@ -1,3 +1,5 @@
+import Home from "../src/views/Home";
+
 export default function Page() {
-  return <main>SkillSwap</main>;
+  return <Home />;
 }
