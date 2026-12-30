@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --color-paper: #faf6ee;
+  --color-cream: #f3ecdc;
+  --color-ink: #1c2420;
+  --color-pine: #173f35;
+  --color-pine-dark: #0f2d26;
+  --color-moss: #2e6b57;
+  --color-amber-brand: #f2b33d;
+  --color-clay: #c4552d;
+  --color-line: #e3d9c6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #f2b33d;
+  color: #173f35;
+}
+
+/* dotted paper texture for the hero, drawn with CSS only */
+.paper-dots {
+  background-image: radial-gradient(#173f3522 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+input, select, textarea {
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #2e6b57 !important;
+  box-shadow: 0 0 0 3px #2e6b5726;
+}

@@ -1,3 +1,9 @@
+import { Fraunces, Public_Sans } from "next/font/google";
+import "./globals.css";
+
+const fraunces = Fraunces({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-fraunces" });
+const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans" });
+
 export const metadata = {
   title: "SkillSwap — Freelance Micro-Task Platform",
   description:
@@ -6,7 +12,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${fraunces.variable} ${publicSans.variable}`}>
       <body>{children}</body>
     </html>
   );
