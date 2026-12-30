@@ -1,0 +1,28 @@
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+export async function api(path, options = {}) {
+  const res = await fetch(`${API_BASE}${path}`, {
+    credentials: "include",
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options,
+    body: options.body ? JSON.stringify(options.body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Something went wrong. Please try again.");
+  return data;
+}
+
+export const taka = (amount) => `৳${Number(amount || 0).toLocaleString("en-IN")}`;
+
+export const formatDate = (value) =>
+  new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+export function daysLeft(deadline) {
+  const diff = Math.ceil((new Date(deadline) - Date.now()) / 86400000);
+  if (diff < 0) return "Deadline passed";
+  if (diff === 0) return "Due today";
+  if (diff === 1) return "1 day left";
+  return `${diff} days left`;
+}
+
+export const CATEGORIES = ["Development", "Design", "Writing", "Marketing", "Video Editing", "Data Entry"];

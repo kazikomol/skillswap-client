@@ -1,5 +1,6 @@
 import { Fraunces, Public_Sans } from "next/font/google";
 import "./globals.css";
+import Providers from "../src/components/Providers";
 
 const fraunces = Fraunces({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-fraunces" });
 const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans" });
@@ -13,7 +14,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${publicSans.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
