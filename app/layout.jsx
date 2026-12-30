@@ -1,6 +1,7 @@
 import { Fraunces, Public_Sans } from "next/font/google";
 import "./globals.css";
 import Providers from "../src/components/Providers";
+import Navbar from "../src/components/Navbar";
 
 const fraunces = Fraunces({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-fraunces" });
 const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans" });
@@ -15,7 +16,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${publicSans.variable}`}>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <div className="flex-1">{children}</div>
+          </div>
+        </Providers>
       </body>
     </html>
   );
