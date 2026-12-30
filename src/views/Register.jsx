@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, BriefcaseBusiness, Hammer } from "lucide-react";
 import toast from "react-hot-toast";
+import { Button, Input } from "@heroui/react";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../api";
 import { useTitle, inputClass, labelClass, primaryBtn, outlineBtn } from "../components/ui";
@@ -72,29 +73,29 @@ export default function Register() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className={labelClass} htmlFor="name">Full name</label>
-              <input id="name" required value={form.name} onChange={set("name")} placeholder="Example: Arif Chowdhury" className={inputClass} />
+              <Input id="name" required value={form.name} onChange={set("name")} placeholder="Example: Arif Chowdhury" className={inputClass} />
             </div>
             <div>
               <label className={labelClass} htmlFor="email">Email</label>
-              <input id="email" type="email" required autoComplete="email" value={form.email} onChange={set("email")} placeholder="you@example.com" className={inputClass} />
+              <Input id="email" type="email" required autoComplete="email" value={form.email} onChange={set("email")} placeholder="you@example.com" className={inputClass} />
             </div>
           </div>
           <div>
             <label className={labelClass} htmlFor="photoURL">Photo URL <span className="font-semibold text-stone-400">(optional)</span></label>
-            <input id="photoURL" type="url" value={form.photoURL} onChange={set("photoURL")} placeholder="https://... (leave empty to use your initials)" className={inputClass} />
+            <Input id="photoURL" type="url" value={form.photoURL} onChange={set("photoURL")} placeholder="https://... (leave empty to use your initials)" className={inputClass} />
           </div>
           {form.role === "freelancer" && (
             <div>
               <label className={labelClass} htmlFor="skills">Your skills</label>
-              <input id="skills" value={form.skills} onChange={set("skills")} placeholder="React, Tailwind CSS, Node.js" className={inputClass} />
+              <Input id="skills" value={form.skills} onChange={set("skills")} placeholder="React, Tailwind CSS, Node.js" className={inputClass} />
               <p className="mt-1 text-xs text-stone-400">Separate skills with commas. These show beside your name.</p>
             </div>
           )}
           <div>
             <label className={labelClass} htmlFor="password">Password</label>
             <div className="relative">
-              <input id="password" type={showPassword ? "text" : "password"} required minLength="6" autoComplete="new-password"
-                value={form.password} onChange={set("password")} placeholder="At least 6 characters" className={`${inputClass} pr-11`} />
+              <Input id="password" type={showPassword ? "text" : "password"} required minLength="8" autoComplete="new-password"
+                value={form.password} onChange={set("password")} placeholder="At least 8 characters" className={`${inputClass} pr-11`} />
               <button type="button" onClick={() => setShowPassword((v) => !v)}
                 className="absolute top-1/2 right-3 -translate-y-1/2 text-stone-500 hover:text-[#173f35]"
                 aria-label={showPassword ? "Hide password" : "Show password"}>
@@ -102,17 +103,18 @@ export default function Register() {
               </button>
             </div>
           </div>
-          <button disabled={busy} className={`${primaryBtn} w-full py-3`}>
+          <Button type="submit" isDisabled={busy} className={`${primaryBtn} w-full py-3`}>
             {busy ? "Creating account..." : `Join as ${form.role === "client" ? "Client" : "Freelancer"}`}
-          </button>
+          </Button>
         </form>
 
         <div className="my-6 flex items-center gap-3 text-xs font-bold text-stone-400">
           <span className="h-px flex-1 bg-[#e3d9c6]" /> OR <span className="h-px flex-1 bg-[#e3d9c6]" />
         </div>
-        <button
+        <Button
+          variant="outline"
           className={`${outlineBtn} w-full py-3`}
-          onClick={() => {
+          onPress={() => {
             if (!googleReady) {
               toast.error("Google login is not configured yet. Please register with email and password.");
               return;
@@ -122,7 +124,7 @@ export default function Register() {
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-extrabold">G</span>
           Continue with Google as {form.role}
-        </button>
+        </Button>
 
         <p className="mt-7 text-center text-sm text-stone-500">
           Already have an account?{" "}

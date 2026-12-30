@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, ArrowLeftRight } from "lucide-react";
 import toast from "react-hot-toast";
+import { Button, Input } from "@heroui/react";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../api";
 import { useTitle, inputClass, labelClass, primaryBtn, outlineBtn } from "../components/ui";
@@ -64,14 +65,14 @@ export default function Login() {
         <form onSubmit={submit} className="mt-7 space-y-4">
           <div>
             <label className={labelClass} htmlFor="email">Email</label>
-            <input id="email" type="email" required autoComplete="email" value={form.email}
+            <Input id="email" type="email" required autoComplete="email" value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               placeholder="you@example.com" className={inputClass} />
           </div>
           <div>
             <label className={labelClass} htmlFor="password">Password</label>
             <div className="relative">
-              <input id="password" type={showPassword ? "text" : "password"} required autoComplete="current-password"
+              <Input id="password" type={showPassword ? "text" : "password"} required autoComplete="current-password"
                 value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })}
                 placeholder="Your password" className={`${inputClass} pr-11`} />
               <button type="button" onClick={() => setShowPassword((v) => !v)}
@@ -81,17 +82,18 @@ export default function Login() {
               </button>
             </div>
           </div>
-          <button disabled={busy} className={`${primaryBtn} w-full py-3`}>
+          <Button type="submit" isDisabled={busy} className={`${primaryBtn} w-full py-3`}>
             {busy ? "Logging in..." : "Login"}
-          </button>
+          </Button>
         </form>
 
         <div className="my-6 flex items-center gap-3 text-xs font-bold text-stone-400">
           <span className="h-px flex-1 bg-[#e3d9c6]" /> OR <span className="h-px flex-1 bg-[#e3d9c6]" />
         </div>
-        <button
+        <Button
+          variant="outline"
           className={`${outlineBtn} w-full py-3`}
-          onClick={() => {
+          onPress={() => {
             if (!googleReady) {
               toast.error("Google login is not configured yet. Please use email and password.");
               return;
@@ -101,7 +103,7 @@ export default function Login() {
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-extrabold">G</span>
           Continue with Google
-        </button>
+        </Button>
 
         <p className="mt-7 text-center text-sm text-stone-500">
           New to SkillSwap?{" "}

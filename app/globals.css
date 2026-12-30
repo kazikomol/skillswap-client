@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@heroui/styles";
 
 @theme {
   --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
@@ -41,4 +42,21 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus {
   border-color: #2e6b57 !important;
   box-shadow: 0 0 0 3px #2e6b5726;
+}
+
+/* NextUI (HeroUI) theme mapped to the SkillSwap identity:
+   pine green accent, amber warning, clay danger, warm paper background. */
+:root {
+  --accent: #173f35;
+  --accent-foreground: #ffffff;
+  --accent-hover: #0f2d26;
+  --success: #2e6b57;
+  --warning: #f2b33d;
+  --danger: #c4552d;
+  --background: #faf6ee;
+  --foreground: #1c2420;
+  --surface: #ffffff;
+  --radius: 0.75rem;
+  --field-border: #d8cbb0;
+  --field-border-width: 1px;
 }

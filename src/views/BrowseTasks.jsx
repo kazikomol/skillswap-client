@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, ChevronLeft, ChevronRight } from "lucide-react";
+import { ListBox, Pagination, Select } from "@heroui/react";
 import { api, CATEGORIES } from "../api";
 import TaskCard from "../components/TaskCard";
 import { Loading, EmptyState, useTitle, inputClass } from "../components/ui";
@@ -73,16 +74,44 @@ export default function BrowseTasks() {
             className={`${inputClass} pl-10`}
           />
         </form>
-        <select value={category} onChange={(e) => update({ category: e.target.value })} className={`${inputClass} lg:w-52`} aria-label="Category">
-          <option value="">All categories</option>
-          {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-        </select>
-        <select value={sort} onChange={(e) => update({ sort: e.target.value })} className={`${inputClass} lg:w-52`} aria-label="Sort tasks">
-          <option value="newest">Newest first</option>
-          <option value="budget-high">Budget: high to low</option>
-          <option value="budget-low">Budget: low to high</option>
-          <option value="deadline">Deadline: nearest first</option>
-        </select>
+        <Select
+          aria-label="Category"
+          className="lg:w-52"
+          selectedKey={category || "all"}
+          onSelectionChange={(key) => update({ category: key === "all" ? "" : String(key) })}
+        >
+          <Select.Trigger className={inputClass}>
+            <Select.Value />
+            <Select.Indicator />
+          </Select.Trigger>
+          <Select.Popover>
+            <ListBox>
+              <ListBox.Item id="all" textValue="All categories">All categories</ListBox.Item>
+              {CATEGORIES.map((c) => (
+                <ListBox.Item key={c} id={c} textValue={c}>{c}</ListBox.Item>
+              ))}
+            </ListBox>
+          </Select.Popover>
+        </Select>
+        <Select
+          aria-label="Sort tasks"
+          className="lg:w-52"
+          selectedKey={sort}
+          onSelectionChange={(key) => update({ sort: String(key) })}
+        >
+          <Select.Trigger className={inputClass}>
+            <Select.Value />
+            <Select.Indicator />
+          </Select.Trigger>
+          <Select.Popover>
+            <ListBox>
+              <ListBox.Item id="newest" textValue="Newest first">Newest first</ListBox.Item>
+              <ListBox.Item id="budget-high" textValue="Budget: high to low">Budget: high to low</ListBox.Item>
+              <ListBox.Item id="budget-low" textValue="Budget: low to high">Budget: low to high</ListBox.Item>
+              <ListBox.Item id="deadline" textValue="Deadline: nearest first">Deadline: nearest first</ListBox.Item>
+            </ListBox>
+          </Select.Popover>
+        </Select>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -123,31 +152,39 @@ export default function BrowseTasks() {
             {tasks.map((task) => <TaskCard key={task.id} task={task} />)}
           </div>
           {totalPages > 1 && (
-            <div className="mt-10 flex items-center justify-center gap-2">
-              <button
-                disabled={page <= 1}
-                onClick={() => update({ page: String(page - 1) })}
-                className="flex items-center gap-1 rounded-xl border border-[#d8cbb0] bg-white px-3.5 py-2 text-sm font-bold text-[#173f35] disabled:opacity-40"
-              >
-                <ChevronLeft size={16} /> Prev
-              </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                <button
-                  key={p}
-                  onClick={() => update({ page: String(p) })}
-                  className={`h-10 w-10 rounded-xl text-sm font-bold ${p === page ? "bg-[#173f35] text-white" : "border border-[#d8cbb0] bg-white text-[#173f35]"}`}
-                >
-                  {p}
-                </button>
-              ))}
-              <button
-                disabled={page >= totalPages}
-                onClick={() => update({ page: String(page + 1) })}
-                className="flex items-center gap-1 rounded-xl border border-[#d8cbb0] bg-white px-3.5 py-2 text-sm font-bold text-[#173f35] disabled:opacity-40"
-              >
-                Next <ChevronRight size={16} />
-              </button>
-            </div>
+            <Pagination className="mt-10 flex items-center justify-center" aria-label="Browse tasks pages">
+              <Pagination.Content className="flex items-center gap-2">
+                <Pagination.Item>
+                  <Pagination.Previous
+                    isDisabled={page <= 1}
+                    onPress={() => update({ page: String(page - 1) })}
+                    className="flex items-center gap-1 rounded-xl border border-[#d8cbb0] bg-white px-3.5 py-2 text-sm font-bold text-[#173f35] disabled:opacity-40"
+                  >
+                    <ChevronLeft size={16} /> Prev
+                  </Pagination.Previous>
+                </Pagination.Item>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                  <Pagination.Item key={p}>
+                    <Pagination.Link
+                      isActive={p === page}
+                      onPress={() => update({ page: String(p) })}
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold ${p === page ? "bg-[#173f35] text-white" : "border border-[#d8cbb0] bg-white text-[#173f35]"}`}
+                    >
+                      {p}
+                    </Pagination.Link>
+                  </Pagination.Item>
+                ))}
+                <Pagination.Item>
+                  <Pagination.Next
+                    isDisabled={page >= totalPages}
+                    onPress={() => update({ page: String(page + 1) })}
+                    className="flex items-center gap-1 rounded-xl border border-[#d8cbb0] bg-white px-3.5 py-2 text-sm font-bold text-[#173f35] disabled:opacity-40"
+                  >
+                    Next <ChevronRight size={16} />
+                  </Pagination.Next>
+                </Pagination.Item>
+              </Pagination.Content>
+            </Pagination>
           )}
         </>
       )}

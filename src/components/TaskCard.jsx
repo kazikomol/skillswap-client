@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { CalendarDays, ArrowRight } from "lucide-react";
+import { Card, Chip } from "@heroui/react";
 import { taka, formatDate, daysLeft } from "../api";
 
 const CATEGORY_COLOURS = {
@@ -15,11 +16,11 @@ const CATEGORY_COLOURS = {
 
 export default function TaskCard({ task }) {
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-[#e3d9c6] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#173f35] hover:shadow-[0_10px_30px_-15px_rgba(23,63,53,0.45)]">
+    <Card className="flex h-full flex-col rounded-2xl border border-[#e3d9c6] bg-white p-5 shadow-none transition hover:-translate-y-0.5 hover:border-[#173f35] hover:shadow-[0_10px_30px_-15px_rgba(23,63,53,0.45)]">
       <div className="flex items-center justify-between gap-2">
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${CATEGORY_COLOURS[task.category] || "bg-stone-200"}`}>
-          {task.category}
-        </span>
+        <Chip size="sm" className={`font-bold ${CATEGORY_COLOURS[task.category] || "bg-stone-200"}`}>
+          <Chip.Label>{task.category}</Chip.Label>
+        </Chip>
         <span className="text-xs font-semibold text-stone-500">{daysLeft(task.deadline)}</span>
       </div>
       <h3 className="mt-3 line-clamp-2 font-display text-lg leading-snug font-bold text-[#173f35]">{task.title}</h3>
@@ -39,6 +40,6 @@ export default function TaskCard({ task }) {
       >
         View Details <ArrowRight size={16} />
       </Link>
-    </article>
+    </Card>
   );
 }

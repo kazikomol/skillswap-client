@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Bell, Menu, X, ArrowLeftRight, LayoutDashboard, LogOut } from "lucide-react";
 import toast from "react-hot-toast";
+import { Badge, Button } from "@heroui/react";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../api";
 import { Avatar } from "./ui";
@@ -55,18 +56,22 @@ function Notifications() {
 
   return (
     <div className="relative" ref={boxRef}>
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="relative rounded-full border border-[#e3d9c6] bg-white p-2.5 text-[#173f35] hover:border-[#173f35]"
-        aria-label="Notifications"
-      >
-        <Bell size={18} />
+      <Badge.Anchor>
+        <Button
+          isIconOnly
+          variant="outline"
+          onPress={() => setOpen((v) => !v)}
+          className="rounded-full border-[#e3d9c6] bg-white p-2.5 text-[#173f35] hover:border-[#173f35]"
+          aria-label="Notifications"
+        >
+          <Bell size={18} />
+        </Button>
         {unread > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c4552d] px-1 text-[11px] font-bold text-white">
-            {unread}
-          </span>
+          <Badge color="danger" size="sm" className="bg-[#c4552d] font-bold text-white">
+            <Badge.Label>{unread}</Badge.Label>
+          </Badge>
         )}
-      </button>
+      </Badge.Anchor>
       {open && (
         <div className="absolute right-0 z-50 mt-2 w-80 max-w-[86vw] overflow-hidden rounded-2xl border border-[#e3d9c6] bg-white shadow-xl">
           <div className="flex items-center justify-between border-b border-[#f3ecdc] px-4 py-3">
@@ -149,9 +154,9 @@ export default function Navbar() {
                   <p className="text-xs font-semibold text-stone-500 capitalize">{user.role}</p>
                 </div>
               </div>
-              <button onClick={handleLogout} className="hidden items-center gap-1.5 rounded-xl border border-[#173f35] px-3.5 py-2 text-sm font-bold text-[#173f35] hover:bg-[#173f35] hover:text-white md:inline-flex">
+              <Button variant="outline" onPress={handleLogout} className="hidden items-center gap-1.5 rounded-xl border-[#173f35] px-3.5 py-2 text-sm font-bold text-[#173f35] hover:bg-[#173f35] hover:text-white md:inline-flex">
                 <LogOut size={15} /> Logout
-              </button>
+              </Button>
             </>
           ) : (
             <>

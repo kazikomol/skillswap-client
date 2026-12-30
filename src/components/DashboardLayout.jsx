@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@heroui/react";
 import { useAuth } from "../context/AuthContext";
 import { Avatar, useTitle } from "./ui";
 
@@ -20,9 +21,10 @@ export default function DashboardLayout({ title, subtitle, tabs, activeTab, onTa
       <div className="mt-8 grid gap-6 lg:grid-cols-[220px_1fr]">
         <nav className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
           {tabs.map((tab) => (
-            <button
+            <Button
               key={tab.key}
-              onClick={() => onTabChange(tab.key)}
+              variant={activeTab === tab.key ? "primary" : "outline"}
+              onPress={() => onTabChange(tab.key)}
               className={`flex shrink-0 items-center gap-2.5 rounded-xl px-4 py-3 text-left text-sm font-bold transition ${
                 activeTab === tab.key
                   ? "bg-[#173f35] text-white"
@@ -31,7 +33,7 @@ export default function DashboardLayout({ title, subtitle, tabs, activeTab, onTa
             >
               <tab.icon size={17} className={activeTab === tab.key ? "text-[#f2b33d]" : "text-[#2e6b57]"} />
               {tab.label}
-            </button>
+            </Button>
           ))}
         </nav>
         <section className="min-w-0">{children}</section>
