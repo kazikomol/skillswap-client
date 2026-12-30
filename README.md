@@ -32,9 +32,12 @@ client approves it.
 
 ## Tech stack
 
-- Next.js (App Router, JavaScript)
+- Next.js (App Router, JavaScript) — the website
+- Node.js + Express server (separate `skillswap-server` repo)
+- NextUI (HeroUI) components, themed to the SkillSwap colours
 - Tailwind CSS
 - Lucide icons, React Hot Toast
+- JWT login kept in an httpOnly cookie by the server (nothing in localStorage); Google login button activates when the server has Google OAuth keys
 
 ## Routes
 
