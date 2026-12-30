@@ -2,6 +2,7 @@ import { Fraunces, Public_Sans } from "next/font/google";
 import "./globals.css";
 import Providers from "../src/components/Providers";
 import Navbar from "../src/components/Navbar";
+import Footer from "../src/components/Footer";
 
 const fraunces = Fraunces({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-fraunces" });
 const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans" });
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
           <div className="flex min-h-screen flex-col">
             <Navbar />
             <div className="flex-1">{children}</div>
+            <Footer />
           </div>
         </Providers>
       </body>
