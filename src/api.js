@@ -12,7 +12,9 @@ export async function api(path, options = {}) {
   return data;
 }
 
-export const taka = (amount) => `৳${Number(amount || 0).toLocaleString("en-IN")}`;
+export const usd = (amount) => `$${Number(amount || 0).toLocaleString("en-US")}`;
+// Kept as an alias so older imports keep working; amounts are USD now.
+export const taka = usd;
 
 export const formatDate = (value) =>
   new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -25,4 +27,4 @@ export function daysLeft(deadline) {
   return `${diff} days left`;
 }
 
-export const CATEGORIES = ["Development", "Design", "Writing", "Marketing", "Video Editing", "Data Entry"];
+export const CATEGORIES = ["Design", "Writing", "Development", "Marketing", "Other"];

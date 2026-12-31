@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, ArrowRight } from "lucide-react";
+import { CalendarDays, ArrowRight, UserRound } from "lucide-react";
 import { Card, Chip } from "@heroui/react";
 import { taka, formatDate, daysLeft } from "../api";
 
@@ -10,8 +10,7 @@ const CATEGORY_COLOURS = {
   Design: "bg-[#c4552d] text-white",
   Writing: "bg-[#8a5a12] text-white",
   Marketing: "bg-[#4a3f7a] text-white",
-  "Video Editing": "bg-[#7a2e4a] text-white",
-  "Data Entry": "bg-[#2e6b57] text-white",
+  Other: "bg-[#2e6b57] text-white",
 };
 
 export default function TaskCard({ task }) {
@@ -25,9 +24,10 @@ export default function TaskCard({ task }) {
       </div>
       <h3 className="mt-3 line-clamp-2 font-display text-lg leading-snug font-bold text-[#173f35]">{task.title}</h3>
       <p className="mt-2 line-clamp-2 text-sm text-stone-500">{task.description}</p>
+      <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-stone-500"><UserRound size={14} /> {task.clientName}</p>
       <div className="mt-4 flex items-end justify-between border-t border-dashed border-[#e3d9c6] pt-4">
         <div>
-          <p className="text-[11px] font-bold tracking-wide text-stone-400 uppercase">Budget</p>
+          <p className="text-[11px] font-bold tracking-wide text-stone-400 uppercase">Budget (USD)</p>
           <p className="text-lg font-extrabold text-[#173f35]">{taka(task.budget)}</p>
         </div>
         <p className="flex items-center gap-1 text-xs font-semibold text-stone-500">

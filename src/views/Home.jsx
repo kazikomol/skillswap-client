@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Search, ClipboardList, Send, BadgeCheck, Code2, PenTool, PenLine,
-  Megaphone, Clapperboard, TableProperties, ArrowRight, Star,
+  Megaphone, Shapes, ArrowRight, Star,
 } from "lucide-react";
 import { api, taka, CATEGORIES } from "../api";
 import TaskCard from "../components/TaskCard";
@@ -13,15 +13,14 @@ import { Avatar, Loading, useTitle, amberBtn, outlineBtn } from "../components/u
 
 const CATEGORY_ICONS = {
   Development: Code2, Design: PenTool, Writing: PenLine,
-  Marketing: Megaphone, "Video Editing": Clapperboard, "Data Entry": TableProperties,
+  Marketing: Megaphone, Other: Shapes,
 };
 const CATEGORY_NOTES = {
   Development: "Websites, bug fixes, WordPress",
   Design: "Logo, menu, social media posts",
   Writing: "Blog posts, product descriptions",
   Marketing: "Facebook ads, content plans",
-  "Video Editing": "Reels, wedding highlights",
-  "Data Entry": "Excel cleaning, product listing",
+  Other: "Video editing, data entry, and more",
 };
 
 export default function Home() {
@@ -57,15 +56,12 @@ export default function Home() {
               <span className="h-2 w-2 rounded-full bg-[#2e6b57]" /> Micro-tasks from real clients in Bangladesh
             </p>
             <h1 className="mt-5 font-display text-4xl leading-[1.08] font-bold text-[#173f35] sm:text-5xl lg:text-[56px]">
-              Post a small task.
-              <br />
-              Hire a skilled hand.
-              <br />
-              <span className="text-[#c4552d]">Pay after approval.</span>
+              Get your tasks done by{" "}
+              <span className="text-[#c4552d]">skilled freelancers</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
-              SkillSwap is for the jobs that are too small for an agency and too important to
-              leave undone — a landing page, a logo, fifty product descriptions, a week of reels.
+              Post a small task, compare proposals from freelancers, pay through Stripe
+              Checkout, and approve the finished work before the money is released.
             </p>
             <form onSubmit={submitSearch} className="mt-7 flex max-w-xl overflow-hidden rounded-2xl border border-[#d8cbb0] bg-white shadow-[0_12px_30px_-18px_rgba(23,63,53,0.5)]">
               <div className="flex flex-1 items-center gap-2 px-4">
@@ -80,8 +76,8 @@ export default function Home() {
               <button className="bg-[#173f35] px-5 text-sm font-bold text-white hover:bg-[#0f2d26]">Search tasks</button>
             </form>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href="/register" className={amberBtn}>Post your first task <ArrowRight size={16} /></Link>
-              <Link href="/browse-tasks" className={outlineBtn}>Browse open tasks</Link>
+              <Link href="/dashboard/client" className={amberBtn}>Post a Task <ArrowRight size={16} /></Link>
+              <Link href="/browse-tasks" className={outlineBtn}>Browse Tasks</Link>
             </div>
           </div>
 
@@ -106,7 +102,7 @@ export default function Home() {
             </ol>
             <div className="mt-5 flex items-center justify-between rounded-xl bg-[#f3ecdc] px-4 py-3 text-sm">
               <span className="font-bold text-[#173f35]">Example budget</span>
-              <span className="font-display text-lg font-bold text-[#c4552d]">৳4,500 – ৳18,000</span>
+              <span className="font-display text-lg font-bold text-[#c4552d]">$45 – $180</span>
             </div>
           </div>
         </div>
@@ -123,7 +119,7 @@ export default function Home() {
             See all tasks <ArrowRight size={15} />
           </Link>
         </div>
-        <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
           {CATEGORIES.map((category) => {
             const Icon = CATEGORY_ICONS[category];
             return (
@@ -161,7 +157,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <p className="text-xs font-extrabold tracking-widest text-[#c4552d] uppercase">Earned on SkillSwap</p>
         <h2 className="mt-1 font-display text-3xl font-bold text-[#173f35]">Top freelancers</h2>
-        <p className="mt-2 max-w-2xl text-sm text-stone-600">Ranked by completed, client-approved work — not by who wrote the longest profile.</p>
+        <p className="mt-2 max-w-2xl text-sm text-stone-600">Best freelancers by completed, client-approved work, star rating and finished jobs.</p>
         {loading ? <Loading text="Loading freelancers..." /> : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {freelancers.map((freelancer, index) => (
@@ -172,11 +168,13 @@ export default function Home() {
                   <div>
                     <h3 className="font-display text-lg leading-tight font-bold text-[#173f35]">{freelancer.name}</h3>
                     <p className="mt-0.5 flex items-center gap-1 text-xs font-bold text-[#8a5a12]">
-                      <Star size={13} fill="currentColor" /> {taka(freelancer.totalEarnings)} earned
+                      <Star size={13} fill="currentColor" /> {freelancer.rating ? freelancer.rating.toFixed(1) : "New"} · {freelancer.finishedJobs} finished job(s)
                     </p>
+                    <p className="mt-0.5 text-xs font-semibold text-stone-500">{taka(freelancer.totalEarnings)} earned{freelancer.hourlyRate ? ` · $${freelancer.hourlyRate}/hr` : ""}</p>
                   </div>
                 </div>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <Link href={`/freelancers/${freelancer.id}`} className="mt-3 inline-block text-sm font-bold text-[#2e6b57] hover:underline">View profile</Link>
+                <div className="mt-3 flex flex-wrap gap-1.5">
                   {(freelancer.skills || []).map((skill) => (
                     <span key={skill} className="rounded-full bg-[#f3ecdc] px-2.5 py-1 text-xs font-bold text-[#173f35]">{skill}</span>
                   ))}
@@ -195,8 +193,8 @@ export default function Home() {
           <div className="mt-9 grid gap-8 md:grid-cols-3">
             {[
               { icon: ClipboardList, title: "Post a Task", text: "Write what you need, set the budget and deadline. Your task appears on the board right away." },
-              { icon: Send, title: "Submit Proposals", text: "Freelancers reply with their price, how many days they need, and why they fit the work." },
-              { icon: BadgeCheck, title: "Get Work Done", text: "Pay through Stripe, receive the submission, approve it — and the freelancer gets paid." },
+              { icon: Send, title: "Get Proposals", text: "Freelancers reply with their price, how many days they need, and why they fit the work." },
+              { icon: BadgeCheck, title: "Hire and Pay", text: "Pay through Stripe Checkout, receive the submission, approve it — and the freelancer gets paid." },
             ].map((step) => (
               <div key={step.title}>
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f2b33d] text-[#173f35]">
