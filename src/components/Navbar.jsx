@@ -138,9 +138,11 @@ export default function Navbar() {
         <nav className="hidden items-center gap-1 md:flex">
           <NavLink href="/" className={linkClass}>Home</NavLink>
           <NavLink href="/browse-tasks" className={linkClass}>Browse Tasks</NavLink>
-          {user && (
+          <NavLink href="/browse-freelancers" className={linkClass}>Browse Freelancers</NavLink>
+          {user && (<>
+            <NavLink href="/profile" className={linkClass}>Profile</NavLink>
             <NavLink href={`/dashboard/${user.role}`} className={linkClass}>Dashboard</NavLink>
-          )}
+          </>)}
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -175,11 +177,13 @@ export default function Navbar() {
           <div className="flex flex-col gap-1" onClick={() => setMenuOpen(false)}>
             <NavLink href="/" className={linkClass}>Home</NavLink>
             <NavLink href="/browse-tasks" className={linkClass}>Browse Tasks</NavLink>
+            <NavLink href="/browse-freelancers" className={linkClass}>Browse Freelancers</NavLink>
             {user ? (
               <>
                 <NavLink href={`/dashboard/${user.role}`} className={linkClass}>
                   <span className="inline-flex items-center gap-2"><LayoutDashboard size={15} /> Dashboard</span>
                 </NavLink>
+                <NavLink href="/profile" className={linkClass}>Profile</NavLink>
                 <button onClick={handleLogout} className="rounded-full px-3.5 py-2 text-left text-sm font-bold text-[#c4552d]">Logout</button>
               </>
             ) : (
