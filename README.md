@@ -87,15 +87,6 @@ npm run build
 npm start
 ```
 
-## Test Accounts
-
-> Type these manually — there are no demo-login buttons in the UI. Change passwords before real use.
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@skillswap.local` | `Admin@12345` |
-| Client | `tanvir@skillswap.local` | `Client@12345` |
-| Freelancer | `arif@skillswap.local` | `Freelancer@12345` |
 
 ## Deployment
 
