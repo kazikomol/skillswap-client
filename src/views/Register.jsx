@@ -27,6 +27,10 @@ export default function Register() {
 
   const submit = async (e) => {
     e.preventDefault();
+    if (form.password.length < 6 || !/[A-Z]/.test(form.password) || !/[a-z]/.test(form.password)) {
+      toast.error("Password must be at least 6 characters with 1 capital letter and 1 lowercase letter.");
+      return;
+    }
     setBusy(true);
     try {
       const user = await register({
@@ -37,7 +41,7 @@ export default function Register() {
           : [],
       });
       toast.success("Account created. Welcome to SkillSwap.");
-      router.push(`/dashboard/${user.role}`);
+      router.push(user.role === "client" ? "/" : `/dashboard/${user.role}`);
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -94,8 +98,8 @@ export default function Register() {
           <div>
             <label className={labelClass} htmlFor="password">Password</label>
             <div className="relative">
-              <Input id="password" type={showPassword ? "text" : "password"} required minLength="8" autoComplete="new-password"
-                value={form.password} onChange={set("password")} placeholder="At least 8 characters" className={`${inputClass} pr-11`} />
+              <Input id="password" type={showPassword ? "text" : "password"} required minLength="6" autoComplete="new-password"
+                value={form.password} onChange={set("password")} placeholder="At least 6 characters, 1 capital + 1 lowercase" className={`${inputClass} pr-11`} />
               <button type="button" onClick={() => setShowPassword((v) => !v)}
                 className="absolute top-1/2 right-3 -translate-y-1/2 text-stone-500 hover:text-[#173f35]"
                 aria-label={showPassword ? "Hide password" : "Show password"}>
@@ -119,13 +123,16 @@ export default function Register() {
               toast.error("Google login is not configured yet. Please register with email and password.");
               return;
             }
-            window.location.href = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/auth/google?role=${form.role}`;
+            window.location.href = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/auth/google`;
           }}
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-extrabold">G</span>
-          Continue with Google as {form.role}
+          Continue with Google as Client
         </Button>
 
+        <p className="mt-2.5 text-center text-xs font-semibold text-stone-400">
+          Google accounts are saved as Client. Want to work as a freelancer? Use the email form above and choose Freelancer.
+        </p>
         <p className="mt-7 text-center text-sm text-stone-500">
           Already have an account?{" "}
           <Link href="/login" className="font-bold text-[#c4552d] hover:underline">Login</Link>

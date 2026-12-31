@@ -33,7 +33,7 @@ export default function Login() {
     try {
       const user = await login(form.email, form.password);
       toast.success(`Welcome back, ${user.name.split(" ")[0]}.`);
-      router.push(params.get("from") || `/dashboard/${user.role}`);
+      router.push(params.get("from") || (user.role === "client" ? "/" : `/dashboard/${user.role}`));
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -98,12 +98,13 @@ export default function Login() {
               toast.error("Google login is not configured yet. Please use email and password.");
               return;
             }
-            window.location.href = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/auth/google?role=client`;
+            window.location.href = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/auth/google`;
           }}
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-extrabold">G</span>
           Continue with Google
         </Button>
+        <p className="mt-2.5 text-center text-xs font-semibold text-stone-400">New Google accounts join as Client. Freelancers register with email below.</p>
 
         <p className="mt-7 text-center text-sm text-stone-500">
           New to SkillSwap?{" "}
