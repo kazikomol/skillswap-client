@@ -9,7 +9,7 @@ client approves it.
 send proposals, get hired, submit work and earn after client approval — a
 simpler marketplace for fast micro-jobs.
 
-**Live link:** _add the deployed link here after deployment_
+**Live link:** https://skillswap-client-peach.vercel.app
 **Server repository:** `skillswap-server` (separate repo)
 
 ## Features
@@ -92,9 +92,9 @@ npm run build
 npm start
 ```
 
-## Admin credentials
+## Admin credentials (seeded)
 
-These test accounts are created for testing. Change the
+These accounts are created by the server seed script for testing. Change the
 passwords before real submission/use.
 
 - **Admin:** `admin@skillswap.local` / `Admin@12345`
