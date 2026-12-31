@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   LayoutDashboard, ClipboardList, MessagesSquare, Wallet, Plus, Pencil,
-  Trash2, Check, X, CreditCard, ExternalLink, BadgeCheck,
+  Trash2, Check, X, CreditCard, ExternalLink, BadgeCheck, Star,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { api, taka, formatDate, CATEGORIES } from "../api";
@@ -31,6 +31,7 @@ export default function ClientDashboard() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [busy, setBusy] = useState(false);
+  const [reviews, setReviews] = useState({});
   const params = useSearchParams();
   const router = useRouter();
   const clearParams = () => router.replace("/dashboard/client", { scroll: false });
@@ -118,7 +119,7 @@ export default function ClientDashboard() {
                 <StatCard label="Total tasks" value={stats.totalTasks} icon={ClipboardList} />
                 <StatCard label="Open tasks" value={stats.openTasks} icon={MessagesSquare} />
                 <StatCard label="In progress" value={stats.inProgressTasks} icon={LayoutDashboard} />
-                <StatCard label="Total spent" value={taka(stats.totalSpent)} icon={Wallet} accent />
+                <StatCard label="Total spent (USD)" value={taka(stats.totalSpent)} icon={Wallet} accent />
               </div>
               <div className="mt-6 rounded-2xl border border-[#e3d9c6] bg-white p-6">
                 <h3 className="font-display text-xl font-bold text-[#173f35]">What needs your attention?</h3>
@@ -211,7 +212,34 @@ export default function ClientDashboard() {
                             Open submission <ExternalLink size={14} />
                           </a>
                           {proposal.submission.approvedAt
-                            ? <p className="mt-2 flex items-center gap-1.5 font-bold text-[#173f35]"><BadgeCheck size={16} /> Approved — payment released.</p>
+                            ? (<>
+                                <p className="mt-2 flex items-center gap-1.5 font-bold text-[#173f35]"><BadgeCheck size={16} /> Approved — payment released.</p>
+                                {proposal.hasReview ? (
+                                  <p className="mt-2 flex items-center gap-1.5 text-sm font-bold text-[#8a5a12]"><Star size={15} fill="currentColor" /> You reviewed this freelancer.</p>
+                                ) : (
+                                  <form className="mt-4 border-t border-dashed border-[#d8cbb0] pt-4" onSubmit={(e) => {
+                                    e.preventDefault();
+                                    const review = reviews[proposal.taskId] || { rating: 5, comment: "" };
+                                    run(() => api(`/api/tasks/${proposal.taskId}/reviews`, { method: "POST", body: review }));
+                                  }}>
+                                    <p className="font-extrabold text-[#173f35]">Rate {proposal.freelancerName}</p>
+                                    <div className="mt-2 flex gap-1" role="radiogroup" aria-label="Star rating">
+                                      {[1,2,3,4,5].map((star) => (
+                                        <button key={star} type="button" aria-label={`${star} star`}
+                                          onClick={() => setReviews({ ...reviews, [proposal.taskId]: { ...(reviews[proposal.taskId] || { rating: 5, comment: "" }), rating: star } })}
+                                          className="text-[#c4552d]">
+                                          <Star size={22} fill={star <= (reviews[proposal.taskId]?.rating || 5) ? "currentColor" : "none"} className={star <= (reviews[proposal.taskId]?.rating || 5) ? "" : "text-stone-300"} />
+                                        </button>
+                                      ))}
+                                    </div>
+                                    <textarea required minLength="5" rows="2" placeholder="Short review: how was the work?"
+                                      value={reviews[proposal.taskId]?.comment || ""}
+                                      onChange={(e) => setReviews({ ...reviews, [proposal.taskId]: { ...(reviews[proposal.taskId] || { rating: 5 }), comment: e.target.value } })}
+                                      className={`${inputClass} mt-3`} />
+                                    <button disabled={busy} className={`${primaryBtn} mt-3`}>Save review</button>
+                                  </form>
+                                )}
+                              </>)
                             : (
                               <button disabled={busy} onClick={() => run(() => api(`/api/client/tasks/${proposal.taskId}/approve`, { method: "POST" }))}
                                 className={`${primaryBtn} mt-3`}>
@@ -305,9 +333,9 @@ export default function ClientDashboard() {
                   </select>
                 </div>
                 <div>
-                  <label className={labelClass} htmlFor="budget">Budget (৳)</label>
-                  <input id="budget" type="number" min="100" required value={form.budget}
-                    onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder="5000" className={inputClass} />
+                  <label className={labelClass} htmlFor="budget">Budget (USD)</label>
+                  <input id="budget" type="number" min="5" required value={form.budget}
+                    onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder="50" className={inputClass} />
                 </div>
                 <div>
                   <label className={labelClass} htmlFor="deadline">Deadline</label>

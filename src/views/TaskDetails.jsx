@@ -125,8 +125,8 @@ export default function TaskDetails() {
           ) : (
             <form onSubmit={submitProposal} className="mt-5 space-y-4">
               <div>
-                <label className={labelClass} htmlFor="proposedBudget">Your price (৳)</label>
-                <input id="proposedBudget" type="number" min="100" required value={form.proposedBudget}
+                <label className={labelClass} htmlFor="proposedBudget">Your price (USD)</label>
+                <input id="proposedBudget" type="number" min="5" required value={form.proposedBudget}
                   onChange={(e) => setForm({ ...form, proposedBudget: e.target.value })}
                   placeholder={`Client budget is ${taka(task.budget)}`} className={inputClass} />
               </div>

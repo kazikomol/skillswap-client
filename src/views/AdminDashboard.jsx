@@ -63,8 +63,8 @@ export default function AdminDashboard() {
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <StatCard label="Total users" value={stats.totalUsers} icon={Users} />
               <StatCard label="Total tasks" value={stats.totalTasks} icon={ClipboardList} />
-              <StatCard label="Total payments" value={stats.totalPayments} icon={ReceiptText} />
-              <StatCard label="Total revenue" value={taka(stats.totalRevenue)} icon={LayoutDashboard} accent />
+              <StatCard label="Active tasks" value={stats.activeTasks} icon={ReceiptText} />
+              <StatCard label="Total revenue (USD)" value={taka(stats.totalRevenue)} icon={LayoutDashboard} accent />
             </div>
           )}
 
@@ -161,14 +161,14 @@ export default function AdminDashboard() {
                 <div className="overflow-x-auto rounded-2xl border border-[#e3d9c6] bg-white">
                   <table className="w-full min-w-[760px] text-left text-sm">
                     <thead className="bg-[#f3ecdc] text-xs tracking-wide text-[#173f35] uppercase">
-                      <tr><th className="px-5 py-3.5">Task</th><th className="px-5 py-3.5">Client</th><th className="px-5 py-3.5">Freelancer</th><th className="px-5 py-3.5">Date</th><th className="px-5 py-3.5">Status</th><th className="px-5 py-3.5 text-right">Amount</th></tr>
+                      <tr><th className="px-5 py-3.5">Task</th><th className="px-5 py-3.5">Client Email</th><th className="px-5 py-3.5">Freelancer Email</th><th className="px-5 py-3.5">Payment Date</th><th className="px-5 py-3.5">Payment Status</th><th className="px-5 py-3.5 text-right">Payout Size</th></tr>
                     </thead>
                     <tbody>
                       {transactions.map((payment) => (
                         <tr key={payment.id} className="border-t border-[#f3ecdc]">
                           <td className="px-5 py-3.5 font-semibold text-[#173f35]">{payment.taskTitle || "Deleted task"}</td>
-                          <td className="px-5 py-3.5">{payment.clientName}</td>
-                          <td className="px-5 py-3.5">{payment.freelancerName}</td>
+                          <td className="px-5 py-3.5">{payment.clientEmail || payment.clientName}</td>
+                          <td className="px-5 py-3.5">{payment.freelancerEmail || payment.freelancerName}</td>
                           <td className="px-5 py-3.5 text-stone-500">{formatDate(payment.createdAt)}</td>
                           <td className="px-5 py-3.5"><StatusBadge status={payment.status} /></td>
                           <td className="px-5 py-3.5 text-right font-extrabold text-[#173f35]">{taka(payment.amount)}</td>
