@@ -34,7 +34,6 @@ export default function ClientDashboard() {
   const params = useSearchParams();
   const router = useRouter();
   const clearParams = () => router.replace("/dashboard/client", { scroll: false });
-  const localPaymentId = params.get("localPayment");
 
   const load = useCallback(async () => {
     const [overview, myTasks, received, myPayments] = await Promise.all([
@@ -51,23 +50,6 @@ export default function ClientDashboard() {
     load().catch((err) => toast.error(err.message)).finally(() => setLoading(false));
   }, [load]);
 
-  // Returning from Stripe Checkout: verify the session on the server.
-  useEffect(() => {
-    const sessionId = params.get("session_id");
-    if (params.get("payment") === "success" && sessionId) {
-      api(`/api/payments/verify?session_id=${encodeURIComponent(sessionId)}`)
-        .then((data) => {
-          toast.success(data.message);
-          load();
-        })
-        .catch((err) => toast.error(err.message))
-        .finally(() => clearParams());
-    } else if (params.get("payment") === "cancelled") {
-      toast.error("Payment was cancelled. You can pay again from Proposals Received.");
-      clearParams();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const run = async (action, successMessage) => {
     setBusy(true);
@@ -121,12 +103,6 @@ export default function ClientDashboard() {
     }
   };
 
-  const confirmLocalPayment = async () => {
-    const result = await run(
-      () => api(`/api/payments/local-confirm/${localPaymentId}`, { method: "POST" })
-    );
-    if (result) clearParams();
-  };
 
   return (
     <DashboardLayout
@@ -134,23 +110,6 @@ export default function ClientDashboard() {
       subtitle="Post tasks, choose a freelancer, pay, and approve the finished work."
       tabs={TABS} activeTab={tab} onTabChange={setTab}
     >
-      {localPaymentId && (
-        <div className="mb-6 rounded-2xl border-2 border-dashed border-[#f2b33d] bg-[#fff8e8] p-5">
-          <h3 className="font-display text-lg font-bold text-[#173f35]">Local test checkout</h3>
-          <p className="mt-1 text-sm text-stone-600">
-            Stripe keys are not added to the server yet, so this payment is simulated on your own
-            computer for testing. No real money moves. Add a Stripe secret key later and this
-            step becomes real Stripe Checkout.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button disabled={busy} onClick={confirmLocalPayment} className={amberBtn}>
-              <CreditCard size={16} /> Confirm test payment
-            </button>
-            <button onClick={() => clearParams()} className={outlineBtn}>Cancel</button>
-          </div>
-        </div>
-      )}
-
       {loading ? <Loading text="Loading your dashboard..." /> : (
         <>
           {tab === "overview" && stats && (
@@ -265,8 +224,11 @@ export default function ClientDashboard() {
                       <div className="mt-4 flex flex-wrap gap-2">
                         {proposal.status === "Pending" && (
                           <>
-                            <button disabled={busy} onClick={() => run(() => api(`/api/proposals/${proposal.id}/accept`, { method: "PATCH" }))} className={primaryBtn}>
-                              <Check size={15} /> Accept proposal
+                            <button disabled={busy} onClick={async () => {
+                              const result = await run(() => api(`/api/proposals/${proposal.id}/accept`, { method: "PATCH" }));
+                              if (result) payProposal(proposal);
+                            }} className={primaryBtn}>
+                              <Check size={15} /> Accept and pay
                             </button>
                             <button disabled={busy} onClick={() => run(() => api(`/api/proposals/${proposal.id}/reject`, { method: "PATCH" }))} className={outlineBtn}>
                               <X size={15} /> Reject
