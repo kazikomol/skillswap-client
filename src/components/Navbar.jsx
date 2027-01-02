@@ -110,7 +110,7 @@ function Notifications() {
 }
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, loading, logout } = useAuth();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -146,7 +146,9 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          {user ? (
+          {loading ? (
+            <span className="hidden h-9 w-28 animate-pulse rounded-xl bg-[#efe6d2] sm:block" aria-label="Checking login" />
+          ) : user ? (
             <>
               <Notifications />
               <div className="hidden items-center gap-2.5 sm:flex">
@@ -178,7 +180,7 @@ export default function Navbar() {
             <NavLink href="/" className={linkClass}>Home</NavLink>
             <NavLink href="/browse-tasks" className={linkClass}>Browse Tasks</NavLink>
             <NavLink href="/browse-freelancers" className={linkClass}>Browse Freelancers</NavLink>
-            {user ? (
+            {loading ? null : user ? (
               <>
                 <NavLink href={`/dashboard/${user.role}`} className={linkClass}>
                   <span className="inline-flex items-center gap-2"><LayoutDashboard size={15} /> Dashboard</span>

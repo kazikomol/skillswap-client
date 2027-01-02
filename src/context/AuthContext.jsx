@@ -10,10 +10,30 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api("/api/auth/me")
-      .then((data) => setUser(data.user))
-      .catch(() => setUser(null))
-      .finally(() => setLoading(false));
+    let cancelled = false;
+    const check = async (attempt = 0) => {
+      try {
+        const data = await api("/api/auth/me");
+        if (!cancelled) {
+          setUser(data.user);
+          setLoading(false);
+        }
+      } catch {
+        // A cold serverless start can fail the first check; retry once
+        // before treating the visitor as logged out.
+        if (attempt === 0 && !cancelled) {
+          await new Promise((resolve) => setTimeout(resolve, 1200));
+          if (!cancelled) check(1);
+          return;
+        }
+        if (!cancelled) {
+          setUser(null);
+          setLoading(false);
+        }
+      }
+    };
+    check();
+    return () => { cancelled = true; };
   }, []);
 
   const login = async (email, password) => {
