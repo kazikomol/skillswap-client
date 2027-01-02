@@ -131,7 +131,7 @@ export default function Register() {
               toast.error("Google login is not configured yet. Please register with email and password.");
               return;
             }
-            window.location.href = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/auth/google`;
+            window.location.href = "/api/auth/google";
           }}
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-extrabold">G</span>

@@ -25,6 +25,15 @@ export default function BrowseTasks() {
 
   useEffect(() => setSearchText(search), [search]);
 
+  // Live search: filter as the visitor types, without pressing Enter.
+  useEffect(() => {
+    const value = searchText.trim();
+    if (value === search) return;
+    const timer = setTimeout(() => update({ search: value }), 400);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchText]);
+
   useEffect(() => {
     setLoading(true);
     const query = new URLSearchParams({ page, limit: 9, sort });

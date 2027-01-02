@@ -21,7 +21,10 @@ const TABS = [
 const emptyForm = { title: "", category: "Development", description: "", budget: "", deadline: "", deliverables: "" };
 
 export default function ClientDashboard() {
-  const [tab, setTab] = useState("overview");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [tab, setTabState] = useState(() => searchParams.get("tab") || "overview");
+  const setTab = (key) => { setTabState(key); router.replace(`?tab=${key}`, { scroll: false }); };
   const [stats, setStats] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [proposals, setProposals] = useState([]);
@@ -32,8 +35,7 @@ export default function ClientDashboard() {
   const [form, setForm] = useState(emptyForm);
   const [busy, setBusy] = useState(false);
   const [reviews, setReviews] = useState({});
-  const params = useSearchParams();
-  const router = useRouter();
+  const params = searchParams;
   const clearParams = () => router.replace("/dashboard/client", { scroll: false });
 
   const load = useCallback(async () => {

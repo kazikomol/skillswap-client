@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { LayoutDashboard, Send, Hammer, Wallet, ExternalLink, X } from "lucide-react";
 import toast from "react-hot-toast";
@@ -16,7 +17,10 @@ const TABS = [
 ];
 
 export default function FreelancerDashboard() {
-  const [tab, setTab] = useState("overview");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [tab, setTabState] = useState(() => searchParams.get("tab") || "overview");
+  const setTab = (key) => { setTabState(key); router.replace(`?tab=${key}`, { scroll: false }); };
   const [stats, setStats] = useState(null);
   const [proposals, setProposals] = useState([]);
   const [projects, setProjects] = useState([]);
@@ -235,14 +239,14 @@ export default function FreelancerDashboard() {
                 <div className="overflow-x-auto rounded-2xl border border-[#e3d9c6] bg-white">
                   <table className="w-full min-w-[560px] text-left text-sm">
                     <thead className="bg-[#f3ecdc] text-xs tracking-wide text-[#173f35] uppercase">
-                      <tr><th className="px-5 py-3.5">Task Title</th><th className="px-5 py-3.5">Client Name</th><th className="px-5 py-3.5">Completion Date</th><th className="px-5 py-3.5">Status</th><th className="px-5 py-3.5 text-right">Amount Made</th></tr>
+                      <tr><th className="px-5 py-3.5">Task Title</th><th className="px-5 py-3.5">Client Name</th><th className="px-5 py-3.5">Date</th><th className="px-5 py-3.5">Status</th><th className="px-5 py-3.5 text-right">Amount Made</th></tr>
                     </thead>
                     <tbody>
                       {earnings.payments.map((payment) => (
                         <tr key={payment.id} className="border-t border-[#f3ecdc]">
                           <td className="px-5 py-3.5 font-semibold text-[#173f35]">{payment.taskTitle}</td>
-                          <td className="px-5 py-3.5 font-semibold">{payment.clientName}</td><td className="px-5 py-3.5 text-stone-500">{formatDate(payment.completionDate || payment.releasedAt || payment.createdAt)}</td>
-                          <td className="px-5 py-3.5"><StatusBadge status={payment.status} /></td>
+                          <td className="px-5 py-3.5 font-semibold">{payment.clientName}</td><td className="px-5 py-3.5 text-stone-500">{payment.status === "released" ? formatDate(payment.completionDate || payment.releasedAt || payment.createdAt) : "Waiting for approval"}</td>
+                          <td className="px-5 py-3.5"><StatusBadge status={payment.status === "paid" ? "held" : payment.status} /></td>
                           <td className="px-5 py-3.5 text-right font-extrabold text-[#173f35]">{taka(payment.amount)}</td>
                         </tr>
                       ))}
@@ -251,7 +255,7 @@ export default function FreelancerDashboard() {
                 </div>
               )}
               <p className="mt-4 text-xs font-semibold text-stone-400">
-                “Paid” means the client paid and the money is held until approval. “Released” means it is counted in your earnings.
+                “Held” means the client paid and the money is held until approval. “Released” means it is counted in your earnings.
               </p>
             </div>
           )}

@@ -115,9 +115,9 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLogout = async () => {
+    router.push("/");
     await logout();
     toast.success("Logged out. See you again.");
-    router.push("/");
   };
 
   const linkClass = ({ isActive }) =>

@@ -22,9 +22,11 @@ export default function Login() {
 
   useEffect(() => {
     if (!loading && user) {
-      router.replace(user.role === "client" ? "/" : `/dashboard/${user.role}`);
+      const from = params.get("from");
+      const safeFrom = from && from.startsWith("/") && !from.startsWith("//") ? from : null;
+      router.replace(safeFrom || (user.role === "client" ? "/" : `/dashboard/${user.role}`));
     }
-  }, [loading, user, router]);
+  }, [loading, user, router, params]);
 
   useEffect(() => {
     api("/api/auth/providers").then((data) => setGoogleReady(data.google)).catch(() => {});
@@ -106,7 +108,7 @@ export default function Login() {
               toast.error("Google login is not configured yet. Please use email and password.");
               return;
             }
-            window.location.href = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/auth/google`;
+            window.location.href = "/api/auth/google";
           }}
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-extrabold">G</span>

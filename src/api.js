@@ -1,4 +1,6 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+// Same-origin calls: Next.js rewrites /api to the server, so the login
+// cookie is first-party and survives refresh in every browser.
+const API_BASE = "";
 
 export async function api(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {

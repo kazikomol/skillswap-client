@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { LayoutDashboard, Users, ClipboardList, ReceiptText, Trash2, Ban, CircleCheck } from "lucide-react";
 import toast from "react-hot-toast";
 import { api, taka, formatDate } from "../api";
@@ -15,7 +16,10 @@ const TABS = [
 ];
 
 export default function AdminDashboard() {
-  const [tab, setTab] = useState("overview");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [tab, setTabState] = useState(() => searchParams.get("tab") || "overview");
+  const setTab = (key) => { setTabState(key); router.replace(`?tab=${key}`, { scroll: false }); };
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
   const [tasks, setTasks] = useState([]);

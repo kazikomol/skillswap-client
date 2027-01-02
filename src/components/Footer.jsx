@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { ArrowLeftRight, ShieldCheck, Wallet, MessageSquareText, Mail } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 export default function Footer() {
+  const { user } = useAuth();
   return (
     <footer className="mt-20 bg-[#0f2d26] text-[#e9e2d0]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -41,8 +43,13 @@ export default function Footer() {
             <li><Link className="hover:text-[#f2b33d]" href="/">Home</Link></li>
             <li><Link className="hover:text-[#f2b33d]" href="/browse-tasks">Browse Tasks</Link></li>
             <li><Link className="hover:text-[#f2b33d]" href="/browse-freelancers">Browse Freelancers</Link></li>
-            <li><Link className="hover:text-[#f2b33d]" href="/register">Create an account</Link></li>
-            <li><Link className="hover:text-[#f2b33d]" href="/login">Login</Link></li>
+            {user ? (<>
+              <li><Link className="hover:text-[#f2b33d]" href={`/dashboard/${user.role}`}>Dashboard</Link></li>
+              <li><Link className="hover:text-[#f2b33d]" href="/profile">Profile</Link></li>
+            </>) : (<>
+              <li><Link className="hover:text-[#f2b33d]" href="/register">Create an account</Link></li>
+              <li><Link className="hover:text-[#f2b33d]" href="/login">Login</Link></li>
+            </>)}
           </ul>
         </div>
         <div>
