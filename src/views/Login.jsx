@@ -12,13 +12,19 @@ import { useTitle, inputClass, labelClass, primaryBtn, outlineBtn } from "../com
 
 export default function Login() {
   useTitle("Login");
-  const { login } = useAuth();
+  const { user, loading, login } = useAuth();
   const router = useRouter();
   const params = useSearchParams();
   const [form, setForm] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [googleReady, setGoogleReady] = useState(false);
+
+  useEffect(() => {
+    if (!loading && user) {
+      router.replace(user.role === "client" ? "/" : `/dashboard/${user.role}`);
+    }
+  }, [loading, user, router]);
 
   useEffect(() => {
     api("/api/auth/providers").then((data) => setGoogleReady(data.google)).catch(() => {});
@@ -40,6 +46,8 @@ export default function Login() {
       setBusy(false);
     }
   };
+
+  if (loading || user) return null;
 
   return (
     <main className="mx-auto grid max-w-5xl gap-0 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-16">

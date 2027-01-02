@@ -12,12 +12,18 @@ import { useTitle, inputClass, labelClass, primaryBtn, outlineBtn } from "../com
 
 export default function Register() {
   useTitle("Create Account");
-  const { register } = useAuth();
+  const { user, loading, register } = useAuth();
   const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", photoURL: "", password: "", role: "freelancer", skills: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [googleReady, setGoogleReady] = useState(false);
+
+  useEffect(() => {
+    if (!loading && user) {
+      router.replace(user.role === "client" ? "/" : `/dashboard/${user.role}`);
+    }
+  }, [loading, user, router]);
 
   useEffect(() => {
     api("/api/auth/providers").then((data) => setGoogleReady(data.google)).catch(() => {});
@@ -48,6 +54,8 @@ export default function Register() {
       setBusy(false);
     }
   };
+
+  if (loading || user) return null;
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
